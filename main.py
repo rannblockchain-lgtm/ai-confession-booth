@@ -53,7 +53,10 @@ def check_sentence(sentence: str) -> str:
         raise ValueError("the sentence is empty")
     if len(text) > MAX_CHARS:
         raise ValueError(f"the sentence is {len(text)} characters, over 200")
-    if text.count(".") != 1 or not text.endswith("."):
+    # Exactly one sentence: one terminator, at the end, and no other
+    # sentence-ending mark hiding a second sentence inside the line.
+    terminators = sum(text.count(m) for m in (".", "!", "?"))
+    if terminators != 1 or not text.endswith("."):
         raise ValueError("the entry must be exactly one sentence")
     if "  " in text:
         raise ValueError("the sentence has a double space")
